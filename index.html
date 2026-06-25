@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1-2-4 (2) 존중하는 언어 생활</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f8fafc;
+        }
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .section-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* 플래시 카드 3D 회전 효과 */
+        .flashcard-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+        .flashcard-front, .flashcard-back {
+            backface-visibility: hidden;
+        }
+        .flashcard-back {
+            transform: rotateY(180deg);
+        }
+        /* 가로 스크롤바 숨기기 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 커스텀 라디오 버튼 스타일 무효화 방지 */
+        input[type="radio"]:disabled {
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <!-- 타이틀 헤더 -->
+    <header class="bg-indigo-600 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-6">
+            <h1 class="text-3xl font-black text-left tracking-tight">1-2-4 (1) 존중하는 언어 생활</h1>
+        </div>
+    </header>
+
+    <!-- 분리된 한 행 구조의 탭 네비게이션 영역 -->
+    <div class="bg-white border-b border-slate-200 sticky top-0 z-50 py-3 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex justify-start md:justify-center items-center gap-2 md:gap-4 overflow-x-auto no-scrollbar py-1">
+                <button onclick="switchTab('concept')" id="tab-concept" class="tab-btn whitespace-nowrap px-6 py-2.5 rounded-full font-bold transition-all duration-300 bg-indigo-600 text-white shadow-md transform hover:scale-105 text-base">시나리오의 특징</button>
+                <button onclick="switchTab('material')" id="tab-material" class="tab-btn whitespace-nowrap px-6 py-2.5 rounded-full font-bold transition-all duration-300 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transform hover:scale-105 text-base">제재 정리</button>
+                <button onclick="switchTab('vocabulary')" id="tab-vocabulary" class="tab-btn whitespace-nowrap px-6 py-2.5 rounded-full font-bold transition-all duration-300 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transform hover:scale-105 text-base">어휘 정리</button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn whitespace-nowrap px-6 py-2.5 rounded-full font-bold transition-all duration-300 bg-indigo-50 text-indigo-600 hover:bg-indigo-100 transform hover:scale-105 text-base">형성 평가</button>
+            </nav>
+        </div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-4 py-8">
+
+        <!-- 1. 시나리오의 특성 탭 -->
+        <section id="concept" class="section-content active bg-white rounded-2xl shadow-md p-6 md:p-10 border border-slate-100">
+            <div class="space-y-10 text-slate-700">
+                
+                <!-- 1. 뜻 -->
+                <article class="p-6 bg-slate-50/50 rounded-2xl border border-slate-100">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-6 border-b-2 border-indigo-100 pb-2">1. 뜻</h3>
+                    <div class="pl-6 space-y-6">
+                        <div class="flex items-start">
+                            <span class="text-lg text-slate-800 leading-relaxed font-bold">영화나 드라마로 상영하기 위해 집필한 대본임.</span>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <p class="font-bold text-indigo-900 flex items-center text-base"><span class="w-6 shrink-0 text-lg">※</span>희곡과의 차이점</p>
+                            
+                            <div class="flex flex-col space-y-4 bg-slate-50 p-4 rounded-lg border border-slate-200 ml-6">
+                                <div class="flex flex-col md:flex-row md:items-start md:space-x-4">
+                                    <span class="font-bold text-indigo-950 shrink-0 w-24 text-base mb-1 md:mb-0">희곡</span>
+                                    <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1"><strong>연극 무대 상연</strong>을 목적으로 하므로 시간, 공간, 등장인물 수에 <strong>물리적 제약이 큼.</strong></span>
+                                </div>
+                                <div class="flex flex-col md:flex-row md:items-start md:space-x-4">
+                                    <span class="font-bold text-indigo-950 shrink-0 w-24 text-base mb-1 md:mb-0">시나리오</span>
+                                    <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1"><strong>영상 촬영과 편집을 전제</strong>로 하므로 시공간 및 등장인물 수의 <strong>물리적 제약이 사실상 없음.</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 2. 특징 -->
+                <article class="p-6 bg-slate-50/50 rounded-2xl border border-slate-100">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-6 border-b-2 border-indigo-100 pb-2">2. 특징</h3>
+                    <div class="flex flex-col space-y-4 pl-6">
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-44 text-base mb-1 md:mb-0">대사와 행동의 문학</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">등장인물의 대사와 행동을 매개로 사건이 진행됨. 필요에 따라 대사 외 화면 밖 목소리인 내레이션이 도입됨.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-44 text-base mb-1 md:mb-0">갈등과 대립의 문학</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">인물의 상이한 성격과 신념이 마주하며 생기는 <strong>극적 대립과 내외적 갈등</strong>이 중심 서사를 형성함.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-44 text-base mb-1 md:mb-0">현재 진행형의 문학</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">과거의 일일지라도 스크린이나 모니터를 통해 감상할 때는 서사가 바로 눈앞에서 펼쳐지는 듯한 <strong>현재성</strong>을 전제로 구현됨.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 3. 구성 요소 -->
+                <article class="p-6 bg-slate-50/50 rounded-2xl border border-slate-100">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-6 border-b-2 border-indigo-100 pb-2">3. 구성 요소</h3>
+                    <div class="flex flex-col space-y-4 pl-6">
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-24 text-lg mb-1 md:mb-0">해설</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-sm md:flex-1">시나리오의 첫머리에서 등장인물, 배경 등을 설명하는 부분임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-24 text-lg mb-1 md:mb-0">장면 번호</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-sm md:flex-1">장면의 극중 순서나 위치 등을 나타내는 번호로 S#(Scene Number)으로 표기함.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-24 text-lg mb-1 md:mb-0">대사</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-sm md:flex-1">등장인물이 하는 말임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-start md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-24 text-lg mb-1 md:mb-0">지시문</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-sm md:flex-1">등장인물의 행동, 표정, 음향 효과, 카메라 위치 등을 지시하는 글임.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 4. 비교 -->
+                <article class="p-6 bg-slate-50/50 rounded-2xl border border-slate-100">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-6 border-b-2 border-indigo-100 pb-2">4. 시나리오, 희곡, 소설의 비교</h3>
+                    <p class="text-slate-500 mb-4 text-base pl-6">※ 상세 대조를 보려면 가로로 스크롤하십시오.</p>
+                    <div class="overflow-x-auto pl-6">
+                        <table class="w-full text-base text-center border-collapse border border-slate-300">
+                            <thead class="bg-indigo-50 text-indigo-900 font-bold">
+                                <tr>
+                                    <th class="border border-slate-300 p-3 text-base" colspan="2">구분</th>
+                                    <th class="border border-slate-300 p-3 text-base">시나리오</th>
+                                    <th class="border border-slate-300 p-3 text-base">희곡</th>
+                                    <th class="border border-slate-300 p-3 text-base">소설</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base" colspan="2">구성 단위</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">장면(Scene)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">막과 장</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">없음</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base" colspan="2">서술자</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">없음</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">없음</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">있음</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base" colspan="2">표현</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">주로 대사와 지시문으로 표현됨.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">주로 대사와 지시문으로 표현됨.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">서술, 묘사, 대화 등으로 다양함.</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base" rowspan="2">제약</td>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">인물 수</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">제약 없이 많은 인물이 나올 수 있음.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">제약을 받음.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">제약 없이 많은 인물이 나올 수 있음.</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">시공간</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">제약이 없고 자유롭게 장면 전환이 가능함.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">제약을 받음.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">제약이 없고 자유롭게 장면 전환이 가능함.</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base" colspan="2">공통점</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base" colspan="3">작가가 꾸며 낸 허구의 이야기로, 인물, 사건, 배경으로 이야기가 구성되며 갈등이 드러남.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- 5. 주요 용어 -->
+                <article class="p-6 bg-slate-50/50 rounded-2xl border border-slate-100">
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-6 border-b-2 border-indigo-100 pb-2">5. 주요 용어</h3>
+                    <div class="flex flex-col space-y-4 pl-6">
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">F.I. (Fade In)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">어두운 상태에서 화면이 <strong>점점 밝아지는 연출</strong>임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">F.O. (Fade Out)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">밝은 상태에서 화면이 <strong>점점 어두워지는 연출</strong>임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">C.U. (Close Up)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">피사체의 일부분을 <strong>화면 가득 크게 확대하여 촬영하는 기법</strong>임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">O.L. (Overlap)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">현재 화면이 끝나기 전 다음 장면이 겹치면서 <strong>이전 장면이 차차 사라지게 하는 기법</strong>임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">E. (Effect)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1"><strong>효과음</strong>을 뜻함.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">몽타주 (Montage)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">따로 촬영한 화면을 떼어 붙여 편집하여 <strong>사건 진행을 축약해서 보여주는 기술</strong>임.</span>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center md:space-x-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <span class="font-bold text-indigo-950 shrink-0 w-36 text-base mb-1 md:mb-0">내레이션 (Narration)</span>
+                            <span class="text-slate-700 leading-relaxed font-medium text-base md:flex-1">화면 밖에서 들리는 <strong>설명 형식의 대사</strong>임.</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <!-- PDF 출처 표시 -->
+            <div class="mt-8 text-right text-xs text-slate-400 font-medium">
+                참고 자료: [비상교육] 중학_국어 1-2(박현숙)_4-2_시나리오 갈래 학습지.pdf
+            </div>
+        </section>
+
+        <!-- 2. 제재 정리 -->
+        <section id="material" class="section-content bg-white rounded-2xl shadow-md p-6 md:p-10 border border-slate-100">
+            <div class="space-y-10 text-slate-700">
+                
+                <article>
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-4 border-b-2 border-indigo-100 pb-2">1. "우리들" 제재 정리</h3>
+                    <div class="bg-indigo-50 p-5 rounded-xl border border-indigo-100 mb-6">
+                        <ul class="space-y-3 font-medium text-slate-700 text-base">
+                            <li><span class="font-bold text-indigo-900 w-24 inline-block">갈래</span> 영화 대본(시나리오)임.</li>
+                            <li><span class="font-bold text-indigo-900 w-24 inline-block">소재</span> 친구 간 우정과 갈등임.</li>
+                            <li><span class="font-bold text-indigo-900 w-24 inline-block">주제</span> 친구 사이의 갈등 해결 과정을 통한 성장임.</li>
+                            <li class="flex items-start"><span class="font-bold text-indigo-900 w-24 inline-block shrink-0 mt-1">특징</span> 
+                                <ul class="list-disc list-inside text-base text-slate-600 space-y-1 mt-1">
+                                    <li>친구 사이에서 일어나는 여러 일들을 사실적으로 그림.</li>
+                                    <li>갈등 상황 속 다양한 유형의 언어폭력이 잘 나타남.</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+
+                <article>
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-4 border-b-2 border-indigo-100 pb-2">2. 교과서 수록 시나리오 장면별 내용 및 갈등 양상</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-base text-center border-collapse border border-slate-300">
+                            <thead class="bg-indigo-50 text-indigo-900 font-bold">
+                                <tr>
+                                    <th class="border border-slate-300 p-3 w-1/4 text-base">장면 (S#)</th>
+                                    <th class="border border-slate-300 p-3 w-1/2 text-base">중심 내용</th>
+                                    <th class="border border-slate-300 p-3 w-1/4 text-base">갈등 양상</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">S# 1(학교 운동장)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">은주가 선이 금을 밟았다며 모함함.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">은주 ↔ 선 (선을 곤란하게 하기 위해 은주가 거짓말을 함)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">S# 40(교실)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">지아가 선에게 주었던 색연필 세트를 다시 빼앗아 감.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">선 ↔ 보라, 은주, 태연 (선을 따돌리기 위해 말을 바꾼 지아, 다른 아이들의 언어 폭력)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">S# 61(교실)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">칠판에 적힌 자신과 가족을 향한 악의적인 낙서를 지우며 분노하는 선.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">선 ↔ 익명의 학급 아이들 (가상 공간 및 교실 내 언어폭력)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">S# 63(상담실)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">담임 선생님께서 언어 폭력의 가해자들을 꾸짖음.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">담임 선생님 ↔ 지아 (사과를 하라고 하는 선생님과 버티는 지아)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">S# 64(복도), S# 65(교실)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">선과 지아가 서로 과거의 상처(왕따 사실 등)를 폭로하며 말싸움을 함.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">선 ↔ 지아 (상처 주는 말하기)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-300 p-3 font-bold bg-slate-50 text-center text-base">S# 70(학교 운동장)</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">보라가 피구 경기 중 지아가 금을 밟았다며 아웃시키려 함. 지아가 금을 밟지 않았다고 진실을 말하는 선.</td>
+                                    <td class="border border-slate-300 p-3 text-center text-base">보라 ↔ 지아 (지아를 따돌리려는 보라), 지아 ↔ 선 (지아를 위해 용기 내는 선)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article>
+                    <h3 class="text-2xl font-bold text-indigo-900 mb-4 border-b-2 border-indigo-100 pb-2">3. 언어 폭력의 이해</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-red-50 rounded-lg border border-red-100">
+                            <h4 class="font-bold text-red-800 mb-2 text-lg">개념</h4>
+                            <p class="text-base font-medium text-slate-700">부정적인 언어 표현으로 상대방의 마음에 <strong>상처</strong>를 주는 행위임.</p>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h4 class="font-bold text-slate-800 mb-2 text-lg">유형</h4>
+                            <ul class="list-disc list-inside text-base space-y-2 font-medium text-slate-700">
+                                <li>다수 앞에서 누군가의 <strong>명예</strong>를 훼손하는 말을 하거나 글을 퍼뜨리는 것.</li>
+                                <li>개인 및 다수에게 모욕적인 말을 하거나 글을 게시하는 것.</li>
+                                <li>정신, 신체 등에 해를 끼칠 듯한 말과 문자 메시지 등으로 <strong>위협</strong>하는 것.</li>
+                            </ul>
+                        </div>
+                        <div class="p-4 bg-slate-50 rounded-lg border border-slate-200">
+                            <h4 class="font-bold text-slate-800 mb-2 text-lg">문제점</h4>
+                            <ul class="list-disc list-inside text-base space-y-2 font-medium text-slate-700">
+                                <li>피해자에게 정신적인 <strong>고통</strong>을 주는 행위임.</li>
+                                <li>피해자의 사회적인 <strong>관계</strong>에 부정적인 영향을 미침.</li>
+                                <li>가해자의 <strong>인격</strong>에도 부정적인 영향을 미침.</li>
+                            </ul>
+                        </div>
+                        
+                        <!-- 추가된 부분: 언어 폭력에 대한 바른 태도 -->
+                        <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                            <h4 class="font-bold text-green-800 mb-2 text-lg">언어 폭력에 대한 바른 태도 (서로 존중하는 말하기)</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <h5 class="font-bold text-green-700 text-base mb-1">방법</h5>
+                                    <ul class="list-disc list-inside text-base space-y-1 font-medium text-green-900">
+                                        <li>자기중심적인 생각에서 벗어나 상대방의 처지에서 생각하며 말하기.</li>
+                                        <li>부정적인 표현보다 긍정적인 표현을 사용하기.</li>
+                                        <li>부드러운 말투와 배려하는 태도로 말하기.</li>
+                                        <li>상대방의 인격을 존중하며 말하기.</li>
+                                        <li>차별이나 편견이 담긴 표현을 사용하지 않기.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-green-700 text-base mb-1">효과</h5>
+                                    <ul class="list-disc list-inside text-base space-y-1 font-medium text-green-900">
+                                        <li>문제 상황을 원만하게 해결할 수 있음.</li>
+                                        <li>자신의 생각이나 감정을 효과적으로 전달할 수 있음.</li>
+                                        <li>다른 사람과의 관계에 긍정적인 영향을 미침.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-indigo-50 rounded-lg border border-indigo-200">
+                            <h4 class="font-bold text-indigo-800 mb-2 text-lg">교과서 속 언어폭력 찾기</h4>
+                            <ul class="list-disc list-inside text-base space-y-2 font-medium text-indigo-900">
+                                <li>"네가 필요한 건 네가 사. 아무리 돈이 없어도 그렇지" → 선의 입장을 배려하지 않고 함부로 말함.</li>
+                                <li>"우리 반 촌년 아빠 알코올 중독자 ㅋㅋㅋ" → 가족 비하 및 명예 훼손임.</li>
+                                <li>"야, 지운다. 지운다." → 피해자의 사회적 관계에 부정적인 영향을 미침.</li>
+                                <li>"너 저번 학교에서도 그래서 왕따 당한 거지? 당할 만하네." → 과거 사실 폭로 및 모욕임.</li>
+                                <li>"왕따 주제에! 너 그런다고 친구들이 너 좋아할 것 같아?" → 모욕 및 비난임.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+            </div>
+            
+            <!-- PDF 출처 표시 -->
+            <div class="mt-8 text-right text-xs text-slate-400 font-medium">
+                참고 자료: [비상교육] 중학_국어 1-2(박현숙)_4-2_학습지.pdf, [비상교육] 중학_국어 1-2(박현숙)_4-2_소단원 평가_1회.pdf
+            </div>
+        </section>
+
+        <!-- 3. 어휘 정리 -->
+        <section id="vocabulary" class="section-content bg-white rounded-2xl shadow-md p-6 md:p-10 border border-slate-100">
+            <div class="text-center mb-8">
+                <h3 class="text-3xl font-bold text-indigo-900">어휘 플래시 카드</h3>
+                <p class="text-slate-500 mt-2 text-lg">카드를 클릭하여 뜻과 예문을 확인하세요.</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4" id="flashcard-container">
+                <!-- 자바스크립트로 20개 생성됨 -->
+            </div>
+            
+            <!-- PDF 출처 표시 -->
+            <div class="mt-8 text-right text-sm text-slate-400 font-medium">
+                참고 자료: [비상교육] 중학_국어 1-2(박현숙)_4-2_어휘 학습지.pdf
+            </div>
+        </section>
+
+        <!-- 4. 형성 평가 -->
+        <section id="quiz" class="section-content bg-white rounded-2xl shadow-md p-6 md:p-10 border border-slate-100">
+            
+            <!-- 인적 사항 입력 -->
+            <div id="student-info-panel" class="max-w-md mx-auto bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-sm text-center">
+                <h3 class="text-xl font-bold text-indigo-900 mb-4">평가 시작 전 인적 사항 입력</h3>
+                <div class="space-y-4">
+                    <div class="flex space-x-2">
+                        <input type="number" id="info-grade" placeholder="학년" class="w-1/3 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+                        <input type="number" id="info-class" placeholder="반" class="w-1/3 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+                        <input type="number" id="info-num" placeholder="번호" class="w-1/3 px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+                    </div>
+                    <input type="text" id="info-name" placeholder="이름을 입력하세요" class="w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+                    <button onclick="startQuiz()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-md hover:bg-indigo-700 transition text-base">평가 시작</button>
+                </div>
+            </div>
+
+            <!-- 퀴즈 영역 (초기 숨김) -->
+            <div id="quiz-panel" class="hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b-2 border-indigo-100 pb-4 mb-6 space-y-4 sm:space-y-0">
+                    <div>
+                        <h3 class="text-2xl font-bold text-indigo-900">형성 평가 (실시간 자동 채점)</h3>
+                        <p id="student-display" class="text-base text-slate-500 mt-1"></p>
+                    </div>
+                    <div class="text-lg font-bold text-indigo-600 bg-indigo-50 px-5 py-2 rounded-full border border-indigo-200 shadow-sm">
+                        현재 점수: <span id="total-score" class="text-2xl text-indigo-800">0</span> / 100
+                    </div>
+                </div>
+
+                <div id="questions-container" class="space-y-8">
+                    <!-- 자바스크립트로 10문제 생성됨 -->
+                </div>
+                
+            </div>
+            
+            <!-- PDF 출처 표시 -->
+            <div class="mt-12 text-right text-xs text-slate-400 font-medium border-t border-slate-100 pt-4">
+                참고 자료: [비상교육] 중학_국어 1-2(박현숙)_4-2_쪽지 시험_1회.pdf, [비상교육] 중학_국어 1-2(박현숙)_4-2_쪽지 시험_2회.pdf
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // --- 탭 전환 로직 ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.section-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+                btn.classList.add('bg-indigo-50', 'text-indigo-600');
+            });
+            let activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.remove('bg-indigo-50', 'text-indigo-600');
+            activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+        }
+
+        // --- 플래시 카드 데이터 및 로직 ---
+        const vocabData = [
+            { word: "존중", meaning: "높이어 귀중하게 대함.", ex: "우리는 서로의 의견을 존중해야 합니다." },
+            { word: "갈등", meaning: "이해관계가 달라 서로 적대시하거나 충돌함.", ex: "사소한 오해로 인해 친구와 갈등이 생겼습니다." },
+            { word: "비롯되다", meaning: "처음으로 시작되다.", ex: "이 싸움은 작은 오해에서 비롯되었습니다." },
+            { word: "언어폭력", meaning: "말로써 욕설, 협박 등을 하는 일.", ex: "가상 공간의 언어폭력이 심각한 문제입니다." },
+            { word: "공동체", meaning: "생활이나 행동 등을 같이하는 집단.", ex: "우리 학급은 하나의 작은 공동체입니다." },
+            { word: "수단", meaning: "어떤 목적을 이루기 위한 방법.", ex: "말은 소통을 위한 중요한 수단입니다." },
+            { word: "심각성", meaning: "심각한 상태를 띤 성질.", ex: "모두가 사태의 심각성을 깊이 깨달았습니다." },
+            { word: "인식", meaning: "사물을 분별하고 판단하여 알다.", ex: "현재 상황의 문제점을 정확히 인식해야 합니다." },
+            { word: "처지", meaning: "처하여 있는 사정이나 형편.", ex: "항상 상대방의 처지에서 생각해야 합니다." },
+            { word: "성찰", meaning: "자기의 마음을 반성하고 살피다.", ex: "나의 언어생활을 돌아보고 성찰했습니다." },
+            { word: "불쾌", meaning: "못마땅하여 기분이 좋지 아니함.", ex: "그의 무례한 태도에 불쾌함을 느꼈습니다." },
+            { word: "쭈뼛거리다", meaning: "부끄러워서 머뭇거리다.", ex: "발표를 할 때 부끄러워서 쭈뼛거렸습니다." },
+            { word: "폭로", meaning: "감춰져 있던 사실을 드러내다.", ex: "남의 비밀을 함부로 폭로하면 안 됩니다." },
+            { word: "가상", meaning: "실물처럼 보이는 거짓 형상.", ex: "인터넷 가상 공간에서 대화를 나누었습니다." },
+            { word: "경각심", meaning: "주의 깊게 살피어 경계하는 마음.", ex: "언어폭력의 심각성에 대해 경각심을 가져야 합니다." },
+            { word: "실태", meaning: "있는 그대로의 상태.", ex: "언어폭력 피해 실태를 자세히 조사했습니다." },
+            { word: "빈번", meaning: "번거로울 정도로 횟수가 잦음.", ex: "최근 지각하는 일이 빈번하게 발생합니다." },
+            { word: "위협", meaning: "힘으로 으르고 협박함.", ex: "누군가 익명으로 문자를 보내 위협을 가했습니다." },
+            { word: "확산", meaning: "흩어져 널리 퍼지게 됨.", ex: "거짓 소문이 순식간에 널리 확산되었습니다." },
+            { word: "대책", meaning: "어떤 일에 대처할 계획이나 수단.", ex: "문제를 해결하기 위해 적극적인 대책을 마련했습니다." }
+        ];
+
+        const pastelThemes = [
+            { backBg: 'bg-rose-100', text: 'text-rose-900', exBg: 'bg-rose-200/70', border: 'hover:border-rose-400' },
+            { backBg: 'bg-amber-100', text: 'text-amber-900', exBg: 'bg-amber-200/70', border: 'hover:border-amber-400' },
+            { backBg: 'bg-emerald-100', text: 'text-emerald-900', exBg: 'bg-emerald-200/70', border: 'hover:border-emerald-400' },
+            { backBg: 'bg-sky-100', text: 'text-sky-900', exBg: 'bg-sky-200/70', border: 'hover:border-sky-400' },
+            { backBg: 'bg-indigo-100', text: 'text-indigo-900', exBg: 'bg-indigo-200/70', border: 'hover:border-indigo-400' }
+        ];
+
+        const flashcardContainer = document.getElementById('flashcard-container');
+        vocabData.forEach((item, index) => {
+            const theme = pastelThemes[index % pastelThemes.length];
+            const card = document.createElement('div');
+            card.className = "flashcard w-full h-36 md:h-44 cursor-pointer perspective-1000";
+            card.innerHTML = `
+                <div class="flashcard-inner relative w-full h-full text-center rounded-xl shadow-sm border border-slate-200">
+                    <div class="flashcard-front absolute w-full h-full bg-slate-50 rounded-xl flex items-center justify-center font-bold text-2xl text-slate-800 border-2 border-transparent ${theme.border} transition">
+                        ${item.word}
+                    </div>
+                    <div class="flashcard-back absolute w-full h-full ${theme.backBg} ${theme.text} rounded-xl flex flex-col items-center justify-center p-3 text-lg">
+                        <p class="font-bold mb-5 leading-snug break-keep">${item.meaning}</p>
+                        <p class="text-sm font-medium ${theme.exBg} p-2.5 rounded w-11/12 mx-auto break-keep leading-snug">예: ${item.ex}</p>
+                    </div>
+                </div>
+            `;
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+            });
+            flashcardContainer.appendChild(card);
+        });
+
+        // --- 퀴즈 데이터 및 로직 ---
+        const quizData = [
+            { type: 'ox', q: "1. 시나리오는 시간, 공간, 등장인물의 수에 물리적 제약이 많은 극 갈래 문학입니까?", a: "X", exp: "시나리오는 시간, 공간, 등장인물 수의 제약을 비교적 덜 받는 것이 특징입니다. 물리적 제약이 큰 문학은 연극을 위한 대본인 희곡입니다." },
+            { type: 'ox', q: "2. 언어폭력은 피해자뿐만 아니라 가해자의 인격에도 부정적인 영향을 미칩니까?", a: "O", exp: "언어폭력은 타인에게 상처를 줄 뿐만 아니라 가해자 자신의 인격도 부정적인 상태로 떨어뜨리며 매우 나쁜 영향을 미치게 됩니다." },
+            { type: 'short', q: "3. 시나리오에서 장면의 극중 순서나 위치 등을 나타낼 때 사용하고, 대본 상에서 주로 'S#' 기호와 함께 표기하는 이 구성 요소의 명칭은 무엇입니까?", a: "장면 번호", exp: "장면 번호(Scene Number)는 영상 촬영과 편집의 기준이 되는 시나리오만의 고유한 구성 요소입니다." },
+            { type: 'short', q: "4. 어두운 상태에서 화면이 점점 밝아지는 연출 기법을 뜻하는 시나리오 전문 용어는 무엇입니까? (영어 알파벳 약자 2글자로 적어주세요.)", a: "F.I.", exp: "화면을 점점 밝게 열어 사건을 전개시키는 주요 촬영 기법은 Fade In(F.I.)입니다." },
+            { type: 'choice', q: "5. 시나리오 갈래의 일반적인 특징으로 올바르지 않은 것은 무엇입니까?", options: ["대사와 행동을 통해 인물 간의 갈등 상황을 뚜렷하게 드러내는 문학입니다.", "등장인물들의 성격 차이로 인한 대립과 갈등을 중심으로 이야기가 전개됩니다.", "전지적인 서술자가 중간에 직접 개입하여 인물의 심리를 상세히 설명해 줍니다.", "사건 전개에 필요할 경우 화면 밖의 목소리인 내레이션을 효과적으로 삽입할 수 있습니다.", "상영 당시를 기준으로 관객에게 모든 사건이 현재 진행형으로 일어나는 것처럼 보여줍니다."], a: 2, exp: "서술자가 작품에 직접 개입하여 상황과 인물의 속마음을 설명하는 것은 소설 고유의 특징이며, 시나리오에는 이야기를 전달하는 별도의 서술자가 존재하지 않습니다." },
+            { type: 'choice', q: "6. 다음 중 교과서에 수록된 시나리오에서 찾아볼 수 있는 언어폭력의 사례와 그 문제점(설명)이 바르게 연결되지 않은 것은 무엇입니까?", options: ["'우리 반 촌년 아빠 알코올 중독자 ㅋㅋㅋ' - 다수 앞에서 상대방의 가족을 비하하고 명예를 훼손하는 행위입니다.", "'너 저번 학교에서도 그래서 왕따 당한 거지? 당할 만하네.' - 피해자의 감추고 싶은 과거 사실을 폭로하며 모욕을 주는 행위입니다.", "'네가 필요한 건 네가 사. 아무리 돈이 없어도 그렇지.' - 상대방의 처지와 형편을 전혀 배려하지 않고 함부로 상처를 주는 행위입니다.", "'왕따 주제에! 너 그런다고 친구들이 너 좋아할 것 같아?' - 상대방의 자존감을 무너뜨리기 위해 심하게 깎아내리고 비난하는 행위입니다.", "'야, 지운다. 지운다.' - 물리적이고 신체적인 폭력을 가할 것처럼 직접적으로 위협하여 공포감을 주는 행위입니다."], a: 4, exp: "'야, 지운다. 지운다.'는 교실 칠판에 적힌 악의적인 낙서를 지우려고 할 때 익명의 아이들이 조롱하는 말로, 신체적 위협이 아니라 피해자의 심리적 고통을 가중하고 사회적 관계에 부정적인 영향을 미치는 따돌림 양상의 언어폭력입니다." },
+            { type: 'choice', q: "7. 교과서에 수록된 시나리오에서 담임 선생님이 지아를 상담실로 불러 꾸짖는 장면(S#63)의 갈등 양상으로 가장 알맞은 것은 무엇입니까?", options: ["담임 선생님과 칠판에 악의적인 낙서를 한 익명의 학생들 간에 벌어지는 대립입니다.", "지아의 행동을 꾸짖으며 사과를 요구하는 담임 선생님과, 이를 거부하며 고집을 부리는 지아 간의 갈등입니다.", "담임 선생님이 지아의 억울한 사연을 듣고, 오히려 피해자인 선의 잘못을 꾸짖으려 하면서 생기는 오해와 갈등입니다.", "지아가 선이 먼저 원인 제공을 했다며 핑계를 대고 자신의 행동을 정당화하려 하여, 이를 엄하게 꾸짖는 선생님 간의 대립입니다.", "반성문을 쓰라는 선생님의 지시를 따르려는 지아와, 밖에서 이를 엿들으며 지아를 비웃고 방해하는 보라 간의 갈등입니다."], a: 1, exp: "해당 장면(S#63)에서는 담임 선생님이 지아에게 잘못을 뉘우치고 먼저 사과하라고 단호히 타일렀으나, 지아가 이를 받아들이지 않고 팽팽하게 버티면서 갈등이 일어납니다." },
+            { type: 'choice', q: "8. 현실 및 가상 공간에서 발생할 수 있는 언어폭력의 유형으로 보기 어려운 행동은 무엇입니까?", options: ["친구가 정성껏 작성한 게시글에 칭찬과 긍정적인 마음을 가득 담은 따뜻한 댓글을 남기는 행동입니다.", "모두가 볼 수 있는 공개 게시판에 특정 인물의 실명과 함께 가족을 비하하는 거짓 소문을 올리는 행동입니다.", "메신저 단체 대화방에 피해자를 강제로 초대하여 나가지 못하게 한 뒤, 다수가 한꺼번에 욕설을 쏟아내는 행동입니다.", "정신적 혹은 신체적으로 심각한 해를 입힐 것처럼 상대방에게 겁을 주는 협박성 문자 메시지를 보내는 행동입니다.", "동의 없이 피해자의 사진을 유포하며 외모나 신상을 모욕적으로 비하하는 글을 인터넷에 반복적으로 퍼뜨리는 행동입니다."], a: 0, exp: "칭찬과 공감을 담은 따뜻한 메시지를 전달하는 것은 타인에게 상처를 주는 언어폭력이 아니라 상대를 진심으로 존중하고 배려하는 바람직하고 성숙한 소통 방법입니다." },
+            { type: 'choice', q: "9. 교과서 수록 시나리오에서 보라가 지아를 아웃시키려고 할 때, 선이 '지아가 금을 밟지 않았다'고 용기를 내어 말하는 마지막 장면(S#70)이 지니는 의미로 가장 올바른 것은 무엇입니까?", options: ["선이 자신의 이익을 극대화하기 위해 상황에 맞추어 거짓말을 하여 위기를 모면하려는 행동입니다.", "지아가 선에게 예쁜 색연필 세트를 다시 돌려주며 화해를 요청한 것에 대한 보답으로 나선 것입니다.", "선이 지아를 본격적으로 따돌리려는 주동자 무리에 적극적으로 동참하여 지아를 더욱 궁지에 몰아넣는 것입니다.", "자신에게 깊은 상처를 주었던 지아임에도 불구하고, 억울한 상황에 처한 지아를 위해 선이 용기를 내어 진실을 말함으로써 내면적으로 성장하였음을 보여줍니다.", "담임 선생님의 강력한 지시와 통제에 따라 자신의 의지와 상관없이 어쩔 수 없이 지아의 편을 들어주는 상황입니다."], a: 3, exp: "주인공 선은 과거의 아픈 상처를 딛고, 따돌림의 위기에 처한 지아를 돕기 위해 무리 앞에서 스스로 용기를 내어 진실을 말합니다. 이는 선이 내면적으로 한층 성숙하고 성장한 모습을 감동적으로 보여줍니다." },
+            { type: 'choice', q: "10. '말이 비수가 된다'는 옛 구절의 깊은 의미를 바르게 이해하고 자신의 생활을 성찰한 생각은 무엇입니까?", options: ["말이 너무 유창하고 논리정연하여 갈등 상황에서 타인을 쉽게 굴복시키고 설득하는 날카로운 도구가 됨을 의미합니다.", "아름답게 수놓인 시적이고 문학적인 단어들이 혼란스러운 우리 언어의 질서를 단호하게 보존하고 있음을 뜻합니다.", "날카롭고 모욕적인 말이 피해자의 연약한 마음을 도려내어 평생 지울 수 없는 깊고 고통스러운 상처를 남김을 의미합니다.", "빠른 대화의 속도가 마치 짧은 칼(비수)이 공중을 날아가는 속도처럼 예리하고 신속하게 진행됨을 비유적으로 뜻합니다.", "공동체 안에서는 말을 최대한 아끼고 굳은 침묵을 유지해야만 자신의 체면과 명예가 훼손되지 않음을 강하게 경계하는 말입니다."], a: 2, exp: "비수가 사람을 찌르는 날카로운 흉기이듯이, 타인을 배려하지 않는 거친 언어폭력이 상대방의 마음에 극심한 정신적 고통과 영원한 상처를 남긴다는 것을 뼈저리게 경계하는 의미입니다." }
+        ];
+
+        const questionsContainer = document.getElementById('questions-container');
+        let currentScore = 0;
+        let solvedCount = 0;
+        
+        // 스프레드시트로 전송할 데이터 저장용 배열
+        let userAnswers = new Array(quizData.length).fill('');
+        let userGrades = new Array(quizData.length).fill('');
+
+        quizData.forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = "p-6 md:p-8 bg-slate-50 rounded-2xl border-2 border-slate-100 transition-all duration-300 relative";
+            qDiv.id = `q-block-${index}`;
+            
+            let html = `<p class="font-bold text-xl mb-6 text-slate-800 leading-relaxed">${q.q}</p>`;
+            html += `<div class="space-y-3" id="q-options-${index}">`;
+            
+            if(q.type === 'ox') {
+                html += `
+                    <div class="grid grid-cols-2 gap-6 md:gap-10 py-2">
+                        <label class="flex flex-col items-center justify-center cursor-pointer bg-white px-6 py-8 rounded-xl border-2 border-slate-200 hover:bg-indigo-50 hover:border-indigo-400 shadow-sm transition-all text-indigo-600 group">
+                            <input type="radio" name="q${index}" value="O" class="hidden" onchange="gradeQuestion(${index}, 'O')"> 
+                            <span class="mb-2 text-5xl font-black group-hover:scale-110 transition-transform">O</span> 
+                            <span class="text-lg font-bold text-slate-600">맞습니다</span>
+                        </label>
+                        <label class="flex flex-col items-center justify-center cursor-pointer bg-white px-6 py-8 rounded-xl border-2 border-slate-200 hover:bg-rose-50 hover:border-rose-400 shadow-sm transition-all text-rose-500 group">
+                            <input type="radio" name="q${index}" value="X" class="hidden" onchange="gradeQuestion(${index}, 'X')"> 
+                            <span class="mb-2 text-5xl font-black group-hover:scale-110 transition-transform">X</span> 
+                            <span class="text-lg font-bold text-slate-600">틀립니다</span>
+                        </label>
+                    </div>`;
+            } else if(q.type === 'short') {
+                html += `
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3 mt-4">
+                        <input type="text" id="q${index}-ans" placeholder="정답을 입력하신 후 확인 버튼을 눌러주세요." class="flex-1 px-5 py-4 border-2 border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-lg font-medium shadow-sm outline-none transition-all" onkeypress="if(event.key === 'Enter') gradeQuestion(${index}, this.value)">
+                        <button onclick="gradeQuestion(${index}, document.getElementById('q${index}-ans').value)" id="btn-chk-${index}" class="sm:w-40 bg-indigo-600 text-white font-bold py-4 rounded-xl hover:bg-indigo-700 transition shadow-sm text-lg border-2 border-transparent">확인</button>
+                    </div>`;
+            } else {
+                html += `<div class="space-y-3 mt-4">`;
+                q.options.forEach((opt, i) => {
+                    html += `
+                        <label class="flex items-start space-x-4 cursor-pointer bg-white px-6 py-5 rounded-xl border-2 border-slate-200 hover:bg-indigo-50 hover:border-indigo-300 text-lg font-medium shadow-sm transition-all leading-relaxed group">
+                            <input type="radio" name="q${index}" value="${i}" class="mt-1.5 w-5 h-5 text-indigo-600 focus:ring-indigo-500 border-slate-300 transition-colors" onchange="gradeQuestion(${index}, '${i}')">
+                            <span class="text-slate-700 group-hover:text-indigo-900">${i+1}) ${opt}</span>
+                        </label>`;
+                });
+                html += `</div>`;
+            }
+            html += `</div>`;
+            
+            // 즉시 해설 영역 (기본적으로 숨겨짐)
+            html += `
+                <div id="feedback-${index}" class="hidden mt-6 p-5 rounded-xl border font-medium text-lg animate-fadeIn shadow-inner">
+                    <div class="flex items-center space-x-3 mb-3 pb-3 border-b border-white/40" id="feedback-title-${index}"></div>
+                    <div class="text-slate-700 leading-relaxed" id="feedback-exp-${index}"></div>
+                </div>`;
+            
+            qDiv.innerHTML = html;
+            questionsContainer.appendChild(qDiv);
+        });
+
+        // 퀴즈 시작 (학생 정보 입력 후)
+        function startQuiz() {
+            const name = document.getElementById('info-name').value;
+            const grade = document.getElementById('info-grade').value;
+            const cls = document.getElementById('info-class').value;
+            const num = document.getElementById('info-num').value;
+            
+            if(!name || !grade || !cls || !num) {
+                const msgBox = document.createElement('div');
+                msgBox.className = "fixed top-5 left-1/2 transform -translate-x-1/2 bg-red-600 text-white px-6 py-4 rounded-xl shadow-2xl z-50 font-bold text-lg transition-opacity duration-300 flex items-center space-x-3";
+                msgBox.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg> <span>인적 사항을 누락 없이 모두 입력해주시기 바랍니다.</span>`;
+                document.body.appendChild(msgBox);
+                setTimeout(() => {
+                    msgBox.style.opacity = '0';
+                    setTimeout(() => msgBox.remove(), 300);
+                }, 2500);
+                return;
+            }
+            
+            document.getElementById('student-info-panel').classList.add('hidden');
+            document.getElementById('quiz-panel').classList.remove('hidden');
+            document.getElementById('student-display').innerHTML = `<span class="font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-md border border-indigo-100">${grade}학년 ${cls}반 ${num}번 ${name} 학생</span> 님의 시험지입니다.`;
+        }
+
+        // 실시간 즉시 채점 및 데이터 저장 로직
+        window.gradeQuestion = function(index, answer) {
+            if(!answer || answer.trim() === "") return;
+
+            const q = quizData[index];
+            const block = document.getElementById(`q-block-${index}`);
+            const feedback = document.getElementById(`feedback-${index}`);
+            const feedbackTitle = document.getElementById(`feedback-title-${index}`);
+            const feedbackExp = document.getElementById(`feedback-exp-${index}`);
+            const optionsContainer = document.getElementById(`q-options-${index}`);
+
+            // 해당 문제 비활성화
+            optionsContainer.style.pointerEvents = "none";
+            optionsContainer.style.opacity = "0.7";
+            const inputs = optionsContainer.querySelectorAll('input, button');
+            inputs.forEach(input => input.disabled = true);
+
+            let isCorrect = false;
+
+            // 정답 판단
+            if(q.type === 'ox' || q.type === 'choice') {
+                if(answer == q.a) isCorrect = true;
+            } else if(q.type === 'short') {
+                if(answer.replace(/\s+/g, '').replace(/\./g,'').toUpperCase() === q.a.replace(/\s+/g, '').replace(/\./g,'').toUpperCase()) isCorrect = true;
+                const ansInput = document.getElementById(`q${index}-ans`);
+                ansInput.classList.replace('bg-white', 'bg-slate-100');
+            }
+
+            // 시트에 전송할 학생의 응답 포맷팅 (객관식 답안에서 '번' 제외하고 숫자만 저장)
+            let answerToSave = answer;
+            if (q.type === 'choice') {
+                answerToSave = `${parseInt(answer) + 1}`; // 예: '0' -> '1' (숫자만 수집)
+            }
+            
+            // 데이터 배열에 저장
+            userAnswers[index] = answerToSave;
+            userGrades[index] = isCorrect ? 'O' : 'X';
+
+            // 시각 효과 처리
+            if(isCorrect) {
+                currentScore += 10;
+                document.getElementById('total-score').innerText = currentScore;
+                
+                block.classList.add('border-emerald-300', 'bg-emerald-50/20');
+                block.classList.remove('border-slate-100', 'bg-slate-50');
+                
+                feedback.className = "mt-6 p-5 rounded-xl border-2 font-medium text-lg animate-fadeIn bg-emerald-50 border-emerald-200 text-emerald-900";
+                feedbackTitle.innerHTML = `<svg class="w-7 h-7 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span class="font-bold text-emerald-800 text-xl">정답입니다! 훌륭합니다.</span>`;
+            } else {
+                block.classList.add('border-rose-300', 'bg-rose-50/20');
+                block.classList.remove('border-slate-100', 'bg-slate-50');
+                
+                feedback.className = "mt-6 p-5 rounded-xl border-2 font-medium text-lg animate-fadeIn bg-rose-50 border-rose-200 text-rose-900";
+                
+                // 피드백 UI에서는 학생의 이해를 돕기 위해 여전히 '번'을 붙여서 표기합니다.
+                let correctAnsText = q.type === 'short' ? q.a : (q.type === 'ox' ? q.a : `${parseInt(q.a) + 1}번`);
+                feedbackTitle.innerHTML = `<svg class="w-7 h-7 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg> <span class="font-bold text-rose-800 text-xl">아쉽게도 오답입니다. (정답: ${correctAnsText})</span>`;
+            }
+
+            feedbackExp.innerHTML = `<span class="font-bold bg-white/50 px-2 py-1 rounded shadow-sm mr-2 inline-block mb-1">상세 해설</span> ${q.exp}`;
+            feedback.classList.remove('hidden');
+
+            solvedCount++;
+            
+            // 모든 문제를 다 풀었을 때의 알림 및 전송 버튼 생성
+            if(solvedCount === quizData.length) {
+                const completeMsg = document.createElement('div');
+                completeMsg.className = "mt-10 bg-indigo-600 text-white text-center p-8 rounded-2xl shadow-lg border-4 border-indigo-200 animate-fadeIn";
+                completeMsg.innerHTML = `
+                    <h2 class="text-3xl font-black mb-3">🎉 평가 완료! 🎉</h2>
+                    <p class="text-xl font-medium text-indigo-100 mb-6">모든 문제를 다 푸셨습니다. 수고하셨습니다!</p>
+                    <div class="mb-8 inline-block bg-white text-indigo-800 font-bold text-2xl px-8 py-3 rounded-full shadow-inner">
+                        최종 점수: ${currentScore}점
+                    </div>
+                    <div>
+                        <button onclick="submitResults()" id="submit-btn" class="bg-emerald-400 hover:bg-emerald-500 text-indigo-950 font-bold py-4 px-10 rounded-xl shadow-lg transition-all text-xl border-2 border-emerald-300 transform hover:-translate-y-1">
+                            평가 결과 선생님께 전송하기 🚀
+                        </button>
+                    </div>
+                `;
+                document.getElementById('questions-container').appendChild(completeMsg);
+            }
+        };
+
+        // 구글 스크립트로 데이터를 전송하는 함수
+        window.submitResults = function() {
+            const btn = document.getElementById('submit-btn');
+            btn.disabled = true;
+            btn.innerText = "서버로 전송 중입니다...";
+            btn.classList.remove('hover:-translate-y-1');
+
+            // 백엔드로 보낼 데이터 객체 구성
+            const resultData = {
+                grade: document.getElementById('info-grade').value,
+                cls: document.getElementById('info-class').value,
+                num: document.getElementById('info-num').value,
+                name: document.getElementById('info-name').value,
+                score: currentScore,
+                answers: userAnswers,
+                grades: userGrades
+            };
+
+            // 구글 Apps Script 환경인지 확인 (google.script.run 객체 존재 여부)
+            if (typeof google !== 'undefined' && google.script && google.script.run) {
+                // 실제 구글 서버로 데이터 전송
+                google.script.run
+                    .withSuccessHandler(function() {
+                        btn.innerText = "✅ 전송이 완료되었습니다!";
+                        btn.classList.replace('bg-emerald-400', 'bg-slate-300');
+                        btn.classList.replace('hover:bg-emerald-500', 'bg-slate-300');
+                        btn.classList.replace('border-emerald-300', 'border-transparent');
+                        btn.classList.replace('text-indigo-950', 'text-slate-600');
+                        alert("선생님께 평가 결과가 성공적으로 제출되었습니다.");
+                    })
+                    .withFailureHandler(function(error) {
+                        btn.disabled = false;
+                        btn.innerText = "❌ 전송 실패 (다시 시도하기)";
+                        alert("결과 전송 중 오류가 발생했습니다: " + error.message);
+                    })
+                    .saveQuizResults(resultData);
+            } else {
+                // 현재처럼 에디터(미리보기) 환경일 경우 가상으로 성공 처리
+                setTimeout(() => {
+                    btn.innerText = "✅ 전송 완료 (미리보기 환경)";
+                    btn.classList.replace('bg-emerald-400', 'bg-slate-300');
+                    btn.classList.replace('hover:bg-emerald-500', 'bg-slate-300');
+                    btn.classList.replace('border-emerald-300', 'border-transparent');
+                    btn.classList.replace('text-indigo-950', 'text-slate-600');
+                    
+                    const msgBox = document.createElement('div');
+                    msgBox.className = "fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-slate-800 text-white px-8 py-6 rounded-2xl shadow-2xl z-50 font-bold text-lg text-center leading-relaxed animate-fadeIn";
+                    msgBox.innerHTML = `
+                        <div class="text-4xl mb-3">💡</div>
+                        현재는 실습(미리보기) 환경입니다.<br>
+                        구글 앱스 스크립트로 웹 앱을 배포하시면<br>
+                        <span class="text-emerald-400">스프레드시트에 자동으로 데이터가 수집</span>됩니다.
+                    `;
+                    document.body.appendChild(msgBox);
+                    
+                    setTimeout(() => {
+                        msgBox.style.opacity = '0';
+                        msgBox.style.transition = 'opacity 0.5s ease';
+                        setTimeout(() => msgBox.remove(), 500);
+                    }, 4000);
+                }, 1000);
+            }
+        };
+    </script>
+</body>
+</html>
